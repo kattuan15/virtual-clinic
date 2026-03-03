@@ -1,0 +1,27 @@
+{
+    "neck_stretch_1": {
+        "provider": "ai_generative",
+        "id": "gen_video_001_fwd_head",
+        "prompt": "A futuristic 3D wireframe human skeleton rendered in glowing blue neon. The animation shows the head shifting forward into a poor \"text neck\" posture, then correcting back into an aligned cervical spine position. Smooth camera pan, dark grid background, sci-fi HUD elements, no realistic skin or flesh, no humans, purely technical anatomy visualization."
+    },
+    "shoulder_stretch_1": {
+        "provider": "ai_generative",
+        "id": "gen_video_002_chest_exp",
+        "prompt": "A blue-neon wireframe upper body. The rib cage expands and rises as breathing improves. Shoulders pull back from rounded posture into ideal alignment. Geometric particle trails highlight muscle activation (serratus anterior, deep cervical flexors). Minimalist sci-fi aesthetic, no realistic body textures."
+    },
+    "lowback_stretch_1": {
+        "provider": "ai_generative",
+        "id": "gen_video_003_apt_core",
+        "prompt": "A glowing 3D pelvis and lumbar spine in neon wireframe. Shows excessive lordosis (anterior pelvic tilt) gradually correcting. Deep abdominal muscles (transverse abdominis) light up as activation increases. Grid floor, slow rotation, futuristic biomechanical aesthetic. Absolutely no realistic human imagery."
+    },
+    "core_stretch_1": {
+        "provider": "ai_generative",
+        "id": "gen_video_004_ppt_release",
+        "prompt": "A stylized wireframe pelvis and femur structure glowing in cyan neon. The lumbar curve flattens due to hamstring tightness, then corrects into neutral alignment as tension releases. Floating geometric particles visualize muscle relaxation. Sci-fi medical interface design."
+    },
+    "nerve_stretch_1": {
+        "provider": "ai_generative",
+        "id": "gen_video_005_nerve_breath",
+        "prompt": "A neon blue wireframe thorax with expanding and contracting geometric lungs. Heart-rate waveform stabilizes in the background. Ethereal particles flow smoothly to represent parasympathetic activation. Abstract, no human skin, no realistic faces. Perfect for meditation or diagnostic UI."
+    }
+}

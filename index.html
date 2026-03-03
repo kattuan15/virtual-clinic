@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Virtual Clinic - Tech × Wellness Edition v1.1</title>
+    <!-- SFライクなフォントと丸みのあるフォントを組み合わせ -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 背景グリッド演出 -->
+    <div class="cyber-grid-bg"></div>
+    <div class="ambient-glow"></div>
+
+    <div class="app-container">
+
+        <!-- 1. トップ画面 -->
+        <section id="view-start" class="view active fade-in">
+            <div class="header-minimal cyber-header">
+                <span class="logo">VIRTUAL_CLINIC <span class="version">v1.1</span></span>
+            </div>
+
+            <div class="heroing">
+                <p class="subtitle glow-text">A.I. Posture & Pain Analysis</p>
+                <h1 class="main-title">NEON<br>BODY SCAN</h1>
+
+                <div class="hero-image cyber-wireframe">
+                    <!-- SVGグラフィック埋め込み: ワイヤーフレームとネオンの表現 -->
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="180" height="180">
+                        <!-- ネオンの光彩 -->
+                        <defs>
+                            <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <!-- 環状のUIグリッド -->
+                        <circle cx="100" cy="100" r="80" fill="none" class="hud-circle" stroke="rgba(0, 195, 255, 0.2)"
+                            stroke-width="1" stroke-dasharray="4 4" />
+                        <circle cx="100" cy="100" r="70" fill="none" class="hud-circle-inner"
+                            stroke="rgba(0, 195, 255, 0.4)" stroke-width="2" stroke-dasharray="10 30" />
+
+                        <!-- 抽象化された身体のワイヤーフレーム -->
+                        <path
+                            d="M 100 30 C 110 30, 115 40, 115 50 C 115 60, 105 65, 100 70 C 95 65, 85 60, 85 50 C 85 40, 90 30, 100 30 Z"
+                            fill="none" stroke="#00d8ff" stroke-width="2" filter="url(#neonGlow)" />
+                        <path d="M 100 70 L 100 130" stroke="#00d8ff" stroke-width="2" filter="url(#neonGlow)" />
+                        <path d="M 100 80 C 120 80, 130 90, 135 110" fill="none" stroke="#00d8ff" stroke-width="2"
+                            filter="url(#neonGlow)" />
+                        <path d="M 100 80 C 80 80, 70 90, 65 110" fill="none" stroke="#00d8ff" stroke-width="2"
+                            filter="url(#neonGlow)" />
+                        <path d="M 85 130 L 75 170" fill="none" stroke="#00d8ff" stroke-width="2"
+                            filter="url(#neonGlow)" />
+                        <path d="M 115 130 L 125 170" fill="none" stroke="#00d8ff" stroke-width="2"
+                            filter="url(#neonGlow)" />
+                        <!-- 水平スキャンライン -->
+                        <line x1="20" y1="100" x2="180" y2="100" class="scan-line" stroke="#00ffcc" stroke-width="1"
+                            filter="url(#neonGlow)" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- ゲーミフィケーションUI (ガラス風) -->
+            <div id="gamification-status" class="gamification-mini glass-card hidden">
+                <div class="points-row">
+                    <span class="hud-label">DATA_POINTS: <span id="user-points" class="point-val neon-text">0</span>
+                        pt</span>
+                    <span id="streak-badge" class="streak-badge"><span id="user-streak">0</span> SYNC_DAYS</span>
+                </div>
+            </div>
+
+            <div class="action-fixed fade-in-up">
+                <button id="btn-start" class="btn-primary cyber-btn">
+                    <span class="btn-text">INITIALIZE DIAGNOSIS</span>
+                    <span class="btn-glitch"></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. 質問画面 -->
+        <section id="view-question" class="view hidden">
+            <div class="progress-bar-container cyber-progress-container">
+                <div class="progress-bar cyber-progress" id="progress-bar"></div>
+            </div>
+            <div class="q-wrapper">
+                <div class="card q-card glass-card fade-in-up">
+                    <div class="scan-corner top-left"></div>
+                    <div class="scan-corner top-right"></div>
+                    <div class="scan-corner bottom-left"></div>
+                    <div class="scan-corner bottom-right"></div>
+
+                    <h2 id="q-text" class="q-title q-text-glow">質問テキスト</h2>
+                    <div id="q-options" class="q-options">
+                        <!-- ボタンが動的に生成される -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.5 スキャン画面 (A.I. SCANNING) -->
+        <section id="view-scan" class="view hidden">
+            <div class="scan-content fade-in">
+                <!-- ワイヤーフレーム人体モデルのSVGアニメーション -->
+                <div class="body-scanner-container">
+                    <svg class="body-scan-svg" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <filter id="cyanGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <!-- 頭部 -->
+                        <circle cx="100" cy="50" r="15" fill="none" stroke="#00d8ff" stroke-width="1.5"
+                            filter="url(#cyanGlow)" />
+                        <!-- 脊椎 -->
+                        <path d="M 100 65 L 100 200" fill="none" stroke="#00d8ff" stroke-width="2"
+                            stroke-dasharray="4 2" class="spine-anim" filter="url(#cyanGlow)" />
+                        <!-- 肋骨(簡易) -->
+                        <path d="M 100 90 Q 70 90 70 120" fill="none" stroke="rgba(0, 216, 255, 0.5)"
+                            stroke-width="1.5" />
+                        <path d="M 100 90 Q 130 90 130 120" fill="none" stroke="rgba(0, 216, 255, 0.5)"
+                            stroke-width="1.5" />
+                        <path d="M 100 110 Q 75 110 75 140" fill="none" stroke="rgba(0, 216, 255, 0.5)"
+                            stroke-width="1.5" />
+                        <path d="M 100 110 Q 125 110 125 140" fill="none" stroke="rgba(0, 216, 255, 0.5)"
+                            stroke-width="1.5" />
+                        <!-- 骨盤 -->
+                        <path d="M 80 200 L 120 200 L 110 230 L 90 230 Z" fill="none" stroke="#00d8ff"
+                            stroke-width="1.5" filter="url(#cyanGlow)" />
+                        <!-- スキャナーライン -->
+                        <line x1="10" y1="0" x2="190" y2="0" class="vertical-scan" stroke="#00ffcc" stroke-width="2"
+                            filter="url(#cyanGlow)" />
+                    </svg>
+                </div>
+
+                <div class="hud-monitor">
+                    <h2 class="neon-text pulse">A.I. SYSTEM SCANNING</h2>
+                    <ul class="log-lines" id="scan-log">
+                        <!-- JSで動的に追加 -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 結果画面 -->
+        <section id="view-result" class="view hidden">
+            <div class="result-header fade-in-up">
+                <div class="cyber-badge-container">
+                    <span id="r-alert-badge" class="cyber-badge alert">ALERT_LEVEL: HIGH</span>
+                </div>
+                <h1 id="r-type-name" class="r-type-glitch neon-text">タイプ名</h1>
+
+                <div class="sns-score-badge glass-panel">
+                    <span>LUMBAR_LOAD: <span id="r-score-lowback" class="data-val">3</span>/5</span>
+                    <span>CERVICAL_LOAD: <span id="r-score-neck" class="data-val">4</span>/5</span>
+                </div>
+            </div>
+
+            <div class="card result-card glass-card shadow fade-in-up" style="animation-delay: 0.1s;">
+                <p id="r-hook" class="r-hook-text cyber-secondary">刺さるワード</p>
+                <div class="cyber-divider"></div>
+                <h3 class="r-section-title">> BIOMECHANICAL_ROOT_CAUSE</h3>
+                <p id="r-cause" class="r-desc-text">原因詳細</p>
+            </div>
+
+            <div class="card result-card action-card glass-card shadow fade-in-up" style="animation-delay: 0.2s;">
+                <h3 class="r-section-title neon-text">> PROTOCOL: 30-SEC_CORRECTION</h3>
+                <p id="r-advice" class="r-desc-text">アドバイス内容</p>
+
+                <!-- ジェネレーティブAI動画（ワイヤーフレーム）想定のコンテナ -->
+                <div class="video-wrapper cyber-video-frame mt-16" id="r-video-container">
+                    <!-- ダミーの生成動画表示領域。後々Sora/Luma動画のタグに差し替え -->
+                    <div class="generated-video-placeholder">
+                        <div class="placeholder-overlay">
+                            <span class="hud-labelblink">GENERATING NEON ANATOMY...</span>
+                            <div class="sys-msg" id="r-video-prompt">Loading generative prompt...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-complete-stretch" class="btn-primary cyber-btn mt-16">
+                    <span class="btn-text">EXECUTE PROTOCOL (+10pt)</span>
+                </button>
+            </div>
+
+            <div class="conversion-area fade-in-up" style="animation-delay: 0.3s;">
+                <a href="https://line.me/" class="line-btn cyber-line-btn shadow" target="_blank" rel="noopener">
+                    <span class="hud-label">EXTERNAL_LINK</span>
+                    > SYNC DEEP_MENU (FREE)
+                </a>
+            </div>
+
+            <div class="footer-minimal pb-32">
+                <button id="btn-restart" class="btn-secondary cyber-btn-outline">> REBOOT_SYSTEM</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- モーダル・トースト等 -->
+    <div id="toast" class="toast hidden cyber-toast"></div>
+
+    <!-- Scripts -->
+    <script src="questions.js"></script>
+    <script src="results.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
